@@ -10,17 +10,23 @@ OUT="build_out"
 rm -rf "$OUT"
 mkdir -p "$OUT/compiled_res" "$OUT/gen" "$OUT/classes" "$OUT/dex" "$OUT/libs"
 
-echo "==> Fetching libxposed API 102 (compile-only)..."
+echo "==> Fetching libxposed API (compile-only)..."
 if [ ! -f "$OUT/libs/api-102.jar" ]; then
-  curl -fsSL \
-    "https://repo1.maven.org/maven2/io/github/libxposed/api/102.0.0/api-102.0.0.jar" \
-    -o "$OUT/libs/api-102.jar" || {
-      if [ -f "libs/api-102.jar" ]; then
-        cp "libs/api-102.jar" "$OUT/libs/api-102.jar"
-      else
-        echo "WARNING: api-102.0.0.jar not found; TurnipModule.java may fail to compile."
-      fi
-    }
+  if curl -fsSL "https://repo1.maven.org/maven2/io/github/libxposed/api/102.0.0/api-102.0.0.aar" -o "$OUT/libs/api.aar" \
+    || curl -fsSL "https://repo1.maven.org/maven2/io/github/libxposed/api/100.0.0/api-100.0.0.aar" -o "$OUT/libs/api.aar"; then
+    unzip -p "$OUT/libs/api.aar" classes.jar > "$OUT/libs/api-102.jar"
+    rm -f "$OUT/libs/api.aar"
+    echo "Extracted classes.jar to $OUT/libs/api-102.jar"
+  elif curl -fsSL "https://jitpack.io/com/github/libxposed/api/102/api-102.aar" -o "$OUT/libs/api.aar"; then
+    unzip -p "$OUT/libs/api.aar" classes.jar > "$OUT/libs/api-102.jar"
+    rm -f "$OUT/libs/api.aar"
+    echo "Extracted JitPack classes.jar to $OUT/libs/api-102.jar"
+  elif [ -f "libs/api-102.jar" ]; then
+    cp "libs/api-102.jar" "$OUT/libs/api-102.jar"
+  else
+    echo "ERROR: Could not fetch libxposed API!"
+    exit 1
+  fi
 fi
 
 echo "==> Compiling resources (aapt2)..."
