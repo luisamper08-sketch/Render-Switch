@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="xposed_description">Per-app custom Turnip Vulkan driver loader. Runtime only, never touches the stock driver at boot.</string>
-</resources>
