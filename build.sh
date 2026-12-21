@@ -76,7 +76,7 @@ fi
   --ks "$KEYSTORE" \
   --ks-pass pass:android \
   --key-pass pass:android \
-  --out "$OUT/TurnipSwitcher-debug.apk" \
+  --out "$OUT/RenderSwitch-debug.apk" \
   "$OUT/aligned.apk"
 
-echo "==> Done: $OUT/TurnipSwitcher-debug.apk"
+echo "==> Done: $OUT/RenderSwitch-debug.apk"
